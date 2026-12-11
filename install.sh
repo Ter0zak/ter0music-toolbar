@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="https://github.com/jojo-chaechae/plasmusic-toolbar"
+REPO="https://github.com/Ter0zak/ter0music-toolbar"
 BRANCH="${PLASMUSIC_BRANCH:-main}"
 SOURCE="$(mktemp -d)"
 TMP_APP=$(mktemp --suffix=.plasmusic-toolbar-fork)
