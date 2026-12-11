@@ -22,5 +22,12 @@ echo ""
 echo "==> PlasMusic Toolbar installed."
 read -r -p "Restart PlasmaShell now? [y/N] " answer
 if [[ "${answer,,}" == "y" || "${answer,,}" == "yes" ]]; then
-    plasmashell --replace &>/dev/null &
+    # `plasmashell --replace` waits for the running instance to quit, which may never happen. The
+    # service manager stops it after a timeout instead.
+    if systemctl --user is-active --quiet plasma-plasmashell.service 2>/dev/null; then
+        echo "==> Restarting PlasmaShell, this can take up to a minute ..."
+        systemctl --user restart plasma-plasmashell.service
+    else
+        plasmashell --replace &>/dev/null &
+    fi
 fi

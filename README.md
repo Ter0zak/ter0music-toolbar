@@ -70,14 +70,30 @@ This version uses the same widget ID as jojo-chaechae's fork (`plasmusic-toolbar
 
 Installs (or upgrades) the widget and optionally restarts PlasmaShell:
 
+Bash or Zsh:
+
 ```sh
 bash <(curl -s https://raw.githubusercontent.com/Ter0zak/ter0music-toolbar/main/install.sh)
 ```
 
+Fish (the default shell on CachyOS):
+
+```fish
+bash (curl -s https://raw.githubusercontent.com/Ter0zak/ter0music-toolbar/main/install.sh | psub)
+```
+
 To install from a specific branch:
+
+Bash or Zsh:
 
 ```sh
 PLASMUSIC_BRANCH=testing bash <(curl -s https://raw.githubusercontent.com/Ter0zak/ter0music-toolbar/main/install.sh)
+```
+
+Fish:
+
+```fish
+PLASMUSIC_BRANCH=testing bash (curl -s https://raw.githubusercontent.com/Ter0zak/ter0music-toolbar/main/install.sh | psub)
 ```
 
 ### KDE store
@@ -108,8 +124,10 @@ The KDE Store listing is for the upstream project and does not include this fork
 4. Restart PlasmaShell after installation or an upgrade:
 
     ```sh
-    plasmashell --replace
+    systemctl --user restart plasma-plasmashell
     ```
+
+    This can take up to a minute if PlasmaShell is slow to close. If your system does not run PlasmaShell as a systemd service, use `plasmashell --replace` instead.
 
 5. Removing the widget:
 
